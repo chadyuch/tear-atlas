@@ -6,7 +6,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>淚水圖鑑</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="跟著一滴淚看懂眼睛構造，圖解單眼與雙眼長期流淚的可能原因、日常照顧和就醫警訊。">
+<meta name="description" content="跟著一滴淚看懂眼睛構造，圖解單眼與雙眼長期流淚的可能原因、PM2.5 的影響、日常照顧和就醫警訊。">
 <style>
 
 :root {
@@ -382,6 +382,42 @@ details[open]>summary .icon:last-child {transform:rotate(180deg)}
 }
 
 .trail-segment {stroke:var(--bead)}
+
+.pm-layout {display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(1.4rem,3vw,3rem);align-items:start}
+.pm-plate {overflow:hidden;background:var(--soft);border:1px solid var(--rule);border-radius:1.4rem}
+.pm-drawing {background:var(--plate);border-bottom:1px solid var(--rule)}
+.pm-drawing>svg {display:block;width:100%;height:auto}
+.pm-plate figcaption {padding:1.15rem clamp(1rem,2.3vw,1.8rem) 1.35rem}
+.pm-plate h3,.pm-plan h3 {font-size:clamp(1.24rem,2vw,1.55rem);line-height:1.4}
+.pm-plate figcaption p,.pm-step p,.pm-relief p,.pm-study p {margin-top:.35rem;line-height:1.7;color:var(--sub);text-wrap:pretty}
+.pm-plate figcaption p {max-width:36em}
+.pm-tools {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem .65rem;padding:.1rem clamp(.8rem,2vw,1.45rem) .65rem;color:var(--plateInk);font-size:.84rem}
+.pm-replay {display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:.35rem;padding:0 .85rem;border:1px solid var(--gridInk);border-radius:2rem;background:var(--scleraLight);color:var(--plateInk);font-size:.88rem;font-weight:750}
+.pm-replay .icon {width:1rem}
+.pm-replay:hover {background:var(--tubeLight)}
+.pm-study {margin-top:.65rem;padding:0 .2rem}
+.pm-study summary {display:flex;align-items:center;gap:.45rem;width:fit-content;min-height:44px;font-weight:730;color:var(--strong)}
+.pm-study summary .icon {width:1em;transition:transform .15s}
+.pm-study[open] summary .icon {transform:rotate(90deg)}
+.pm-study p {margin:0 0 .5rem;font-size:.95rem}
+.pm-steps {list-style:none;margin:.65rem 0 0;padding:0}
+.pm-step {display:grid;grid-template-columns:clamp(3.5rem,6vw,4.5rem) minmax(0,1fr);gap:clamp(.65rem,1.4vw,1.2rem);align-items:start;border-top:1px solid var(--rule);padding-block:1rem}
+.pm-step>svg {display:block;max-width:100%;height:auto}
+.pm-step h4 {font-size:1.07rem;line-height:1.5}
+.pm-step p {margin:.22rem 0 0}
+.pm-aqi,.pm-warning {display:inline-flex;align-items:center;gap:.3rem;min-height:44px;color:var(--strong);font-weight:750}
+.pm-aqi svg,.pm-warning svg {width:1rem;height:1rem}
+.pm-relief {margin-top:1.15rem;display:flex;align-items:flex-start;gap:clamp(.65rem,1.4vw,1.2rem);border:1px solid var(--warnLine);border-radius:1rem;background:var(--warning);padding:clamp(.9rem,2vw,1.4rem)}
+.pm-relief>svg {width:clamp(2.7rem,5vw,3.6rem);flex:none;height:auto}
+.pm-relief h3 {font-size:1.18rem}
+.pm-relief p {margin:.25rem 0 0}
+.pm-warning {font-size:.93rem}
+@media(max-width:860px) {.pm-layout {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.15rem}.pm-step {grid-template-columns:3rem 1fr}}
+@media(max-width:720px) {.pm-layout {grid-template-columns:1fr}.pm-step {grid-template-columns:3.75rem 1fr}}
+@media(max-width:440px) {.nav {gap:.25rem;justify-content:space-between}.nav a {font-size:.8rem}.pm-plate {border-radius:1rem}.pm-step {grid-template-columns:3.3rem 1fr}}
+@media(prefers-reduced-motion:reduce) {.pm-replay {display:none}.pm-study summary .icon {transition:none}}
+@media print {.pm-replay {display:none}.pm-layout {display:block}.pm-plate,.pm-step {break-inside:avoid}}
+
 </style>
 </head>
 <body>
@@ -416,7 +452,7 @@ details[open]>summary .icon:last-child {transform:rotate(180deg)}
 <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-8-8h16"/></g></symbol>
 <symbol id="i-touch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12V7a2 2 0 014 0v5m0-2 1-.8q1.4-1 2 1l.9-.7q1.7-.9 2.2 1l.9-.4q2-1 2 1.5v3c0 4-2 6-6 6q-2.8 0-4.3-2.1l-4-5.8q-.9-1.6 1-2Z"/></g></symbol><symbol id="smallEye" viewBox="0 0 179 110"><g><path d="M4 67Q47-1 96 15q43 7 74 51-36-28-69-29Q46 31 4 67Z" fill="var(--skinMid)" /><path d="M9 60q36-49 77-45 37 1 70 32" fill="none" stroke="var(--lidDeep)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /><path d="M5 67Q43 31 84 31q39 0 77 31 7 4 14 6-47 33-93 30Q36 96 5 67Z" fill="var(--scleraLight)" /><ellipse cx="88" cy="64" rx="31" ry="31" fill="var(--irisInk)" /><ellipse cx="88" cy="64" rx="27" ry="28" fill="var(--irisFern)" /><ellipse cx="88" cy="64" rx="18" ry="19" fill="var(--irisHoney)" /><ellipse cx="88" cy="64" rx="12" ry="13" fill="var(--pupil)" /><circle cx="80" cy="53" r="5" fill="var(--scleraLight)" /><circle cx="87" cy="49" r="2" fill="var(--scleraLight)" /><path d="M3 68Q44 25 84 27q39 0 76 32l15 9-15-5q-41-33-77-30-37 2-80 35Z" fill="var(--brow)" /><path d="M8 69q70 59 155 4l10-5" fill="none" stroke="var(--lidDeep)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M16 75q65 49 135 7" fill="none" stroke="var(--skinMid)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M16 61q-7-4-9-10m19 4q-8-5-10-13m22 7q-7-8-8-14m23 6q-5-7-5-14m20 9q-3-8-2-14m19 11V19m16 15 3-12m12 15 4-10" fill="none" stroke="var(--brow)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M158 63q10 6 16 4-3 6-13 8Z" fill="var(--lidPink)" /></g></symbol></defs></svg>
 <header class="masthead"><div class="mast-inner"><a class="brand" href="#atlas" aria-label="淚水圖鑑首頁"><svg class="brand-icon" viewBox="0 0 46 44" aria-hidden="true"><path d="M3 22Q15 3 29 9q8 3 13 13-12 15-25 11Q9 30 3 22Z" fill="none" stroke="currentColor" stroke-width="3.1"/><path d="M23 8c2 4 8 12 8 17a8 8 0 11-16 0c0-5 6-13 8-17Z" fill="var(--accent)"/><circle cx="23" cy="25" r="3.2" fill="var(--paper)"/></svg><span>淚水圖鑑</span></a>
-<nav class="nav" aria-label="章節導覽"><a href="#atlas" aria-current="location">眼睛構造</a><a href="#clues">單眼與雙眼</a><a href="#care">日常照顧</a><a href="#visit">看眼科</a></nav>
+<nav class="nav" aria-label="章節導覽"><a href="#atlas" aria-current="location">眼睛構造</a><a href="#clues">單眼與雙眼</a><a href="#pm25">PM2.5</a><a href="#care">日常照顧</a><a href="#visit">看眼科</a></nav>
 <div class="themes" role="group" aria-label="顯示模式"><button type="button" data-theme-set="auto" aria-label="跟隨系統" title="跟隨系統" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-monitor"/></svg></button><button type="button" data-theme-set="light" aria-label="淺色" title="淺色" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-sun"/></svg></button><button type="button" data-theme-set="dark" aria-label="深色" title="深色" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-moon"/></svg></button></div></div></header>
 <main>
 <section class="hero wrap" id="atlas" aria-labelledby="main-title">
@@ -502,8 +538,8 @@ details[open]>summary .icon:last-child {transform:rotate(180deg)}
 
 <section id="clues" class="wrap band" aria-labelledby="clue-heading"><div class="section-head">
 <div><h2 id="clue-heading">是一眼，還是兩眼？</h2><p class="lead">選一種接近的感覺，看圖找位置。哪隻眼睛流淚只能提供線索，原因要靠眼科檢查。</p></div>
-<div class="side-switch" role="group" aria-label="流淚的眼睛"><button type="button" data-side="one" aria-controls="clues-one" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-eye"/></svg>固定單眼</button><button type="button" data-side="both" aria-controls="clues-both" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-eyes"/></svg>兩眼都流</button></div></div>
-<div class="case-layout"><div class="picker"><div class="clue-nav" id="clues-one" role="group" aria-label="固定單眼的感覺" >
+<div class="side-switch" role="group" aria-label="流淚的眼睛"><button type="button" data-side="one" aria-controls="clues-one" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-eye"/></svg>特定一隻眼流</button><button type="button" data-side="both" aria-controls="clues-both" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-eyes"/></svg>兩眼都流</button></div></div>
+<div class="case-layout"><div class="picker"><div class="clue-nav" id="clues-one" role="group" aria-label="特定一隻眼流淚時的感覺" >
 <button class="clue" type="button" data-clue="blocked" aria-controls="scene-blocked" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-drain"/></svg><span>淚水流到臉頰</span><span class="select-mark" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg></span></button>
 <button class="clue" type="button" data-clue="lid" aria-controls="scene-lid" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-lid"/></svg><span>下眼皮往外翻</span><span class="select-mark" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg></span></button>
 <button class="clue" type="button" data-clue="lash" aria-controls="scene-lash" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-lash"/></svg><span>眨眼時同一處刺痛</span><span class="select-mark" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg></span></button>
@@ -549,6 +585,56 @@ details[open]>summary .icon:last-child {transform:rotate(180deg)}
 <p class="visually-hidden" id="case-status" role="status" aria-live="polite"></p>
 </section>
 
+<section id="pm25" class="wrap band pm-band" aria-labelledby="pm-heading">
+<div class="section-head"><div><h2 id="pm-heading">空氣裡的 PM2.5，會讓眼睛刺刺的嗎？</h2>
+<p class="lead">PM2.5 是飄在空氣裡的細微粒，直徑約 2.5 微米或更小。就算是其中較大的微粒，也只有一根頭髮粗細的三十分之一左右。 <span class="citations" aria-label="參考資料"><a href="#ref-21" aria-label="參考資料 21，細懸浮微粒是什麼？">[21]</a></span></p></div></div>
+<div class="pm-layout">
+<div><figure class="pm-plate"><div class="pm-drawing">
+<svg viewBox="0 0 448 233" role="img" aria-labelledby="pm-art-title pm-art-desc">
+<title id="pm-art-title">細懸浮微粒碰到眼睛表面的淚水</title>
+<desc id="pm-art-desc">左圖圈出眼睛表面。右邊放大後，棕色圓點是空氣中的微粒，藍綠色細帶是覆在眼睛表面的淚水。</desc>
+<defs>
+  <clipPath id="pm-lens"><circle cx="330" cy="111" r="72"/></clipPath>
+  <linearGradient id="pm-air" x2="0.8" y2="1"><stop stop-color="var(--scleraLight)"/><stop offset="1" stop-color="var(--towelFoam)"/></linearGradient>
+  <linearGradient id="pm-surface" x1="0" y1="0" x2="0.1" y2="1"><stop stop-color="var(--skinLight)"/><stop offset="1" stop-color="var(--skinMid)"/></linearGradient>
+</defs>
+<path d="M10 126c5-49 41-75 95-79 47-4 92 16 103 60 12 48-25 81-72 87-61 9-132-18-126-68Z" fill="var(--patch)"/>
+<use href="#smallEye" x="18" y="47" width="192" height="139"/>
+<g fill="none" stroke="var(--gridInk)" stroke-width="1.4" stroke-dasharray="4 4"><path d="m128 109 145-44m-145 64 145 26"/></g>
+<circle cx="120" cy="120" r="13" fill="none" stroke="var(--scleraLight)" stroke-width="4"/><circle cx="120" cy="120" r="13" fill="none" stroke="var(--tubeDark)" stroke-width="2"/>
+<circle cx="330" cy="111" r="78" fill="var(--scleraLight)" stroke="var(--gridInk)" stroke-width="1.5"/>
+<g clip-path="url(#pm-lens)">
+ <path d="M253 37h154v149H253z" fill="url(#pm-air)"/>
+ <g fill="none" stroke="var(--gridInk)" opacity=".28" stroke-width="1.7" stroke-linecap="round"><path d="M264 76q18-4 32-17m4-3 5-5M352 70q13-3 23-13"/></g>
+ <path d="M246 143q32-28 63-16t64 1q18-8 34-21v90H246Z" fill="url(#pm-surface)"/>
+ <path d="M246 141q32-28 63-16t64 1q18-8 34-21" fill="none" stroke="var(--tubeDark)" stroke-width="6"/>
+ <path d="M246 139.5q32-28 63-16t64 1q18-8 34-21" fill="none" stroke="var(--tubeLight)" stroke-width="3"/>
+ <g fill="none" stroke="var(--lidDeep)" stroke-width="1.3" opacity=".55"><path d="M253 157q27-21 54-11t55 5q17-4 43-22M251 168q28-20 54-11t57 5q20-5 42-20"/></g>
+ <g fill="var(--glandDeep)" stroke="var(--scleraLight)" stroke-width=".8">
+  <circle cx="309" cy="75" r="3.1"/><circle cx="345" cy="83" r="4"/><circle cx="325" cy="100" r="2.9"/>
+  <g class="pm-grain"><circle cx="287" cy="116" r="4.0"/></g>
+  <g class="pm-grain"><circle cx="320" cy="122" r="3.3"/></g>
+  <g class="pm-grain"><circle cx="358" cy="125" r="4.0"/></g>
+ </g>
+</g>
+<g fill="none" stroke="var(--plateInk)" stroke-width="1.4" stroke-linecap="round"><path d="m304 76-19-50h-22"/><path d="m375 123 28 28v36"/><circle cx="375" cy="123" r="2.7" fill="var(--tubeDark)" stroke="none"/></g>
+<g fill="var(--plateInk)" font-family="var(--font)" font-size="19" font-weight="720"><text x="254" y="30" text-anchor="end">空氣微粒</text><text x="113" y="213" text-anchor="middle">眼睛表面</text><text x="423" y="211" text-anchor="end">薄薄一層淚水</text></g>
+</svg>
+<div class="pm-tools"><span>眼睛表面放大示意</span><button type="button" class="pm-replay" id="pm-replay" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>播放微粒飄落</button></div>
+</div><figcaption><h3>為什麼眼睛覺得乾，卻又流眼淚？</h3>
+<p>每次眨眼，眼皮都會把淚水鋪在眼球上。空氣裡的煙塵碰到這一層，有些人會覺得乾、刺，像眼裡有沙子。眼睛受到刺激，會一下子分泌更多淚水，所以也可能淚汪汪的。 <span class="citations" aria-label="參考資料"><a href="#ref-1" aria-label="參考資料 1，乾眼與反射性流淚">[1]</a> <a href="#ref-22" aria-label="參考資料 22，空氣微粒、空污與眼睛表面的疾病">[22]</a> <a href="#ref-23" aria-label="參考資料 23，387 位乾眼患者的空污暴露與眼睛檢查">[23]</a></span></p></figcaption></figure>
+<details class="pm-study"><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next"/></svg>研究怎麼看 PM2.5 和乾眼？</summary>
+<p>一項研究比對了 387 位乾眼患者的症狀問卷和當地的空氣監測資料。看診前一週或一個月，PM2.5 平均濃度較高時，患者回報的不適也較明顯。日常空氣裡還有其他污染物，光憑流淚，沒辦法知道是哪一種造成的。 <span class="citations" aria-label="參考資料"><a href="#ref-22" aria-label="參考資料 22，空氣微粒、空污與眼睛表面的疾病">[22]</a> <a href="#ref-23" aria-label="參考資料 23，387 位乾眼患者的空污暴露與眼睛檢查">[23]</a></span></p></details></div>
+<div class="pm-plan"><h3>空氣差的日子，眼睛怎麼顧？</h3>
+<ul class="pm-steps">
+<li class="pm-step"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="1" y="1" width="70" height="70" rx="22" fill="var(--towelMintBg)"/><g stroke="var(--plateInk)" stroke-width="2.6" stroke-linejoin="round"><rect x="23" y="11" width="28" height="50" rx="6" fill="var(--scleraLight)"/><path d="M27 17h20v31H27z" fill="var(--towelFoam)" stroke="none"/><path d="M29 39q8-13 15-8" fill="none" stroke="var(--tubeDark)" stroke-linecap="round"/><circle cx="37" cy="53" r="2" fill="var(--plateInk)" stroke="none"/></g><circle cx="43" cy="27" r="4.8" fill="var(--glandOrange)"/></svg><div><h4>出門前，看一下附近測站</h4><p>在環境部地圖點選附近測站，就能看到 PM2.5 濃度。再看空氣品質指標（AQI）。如果已經亮橘燈（101～150），眼睛也不舒服，今天就少待在戶外，或改到空氣較乾淨的室內運動。 <span class="citations" aria-label="參考資料"><a href="#ref-24" aria-label="參考資料 24，怎麼看空氣品質指標（AQI）及活動建議">[24]</a></span></p>
+<a class="pm-aqi" href="https://airtw.moenv.gov.tw/" target="_blank" rel="noopener noreferrer">查附近的即時空品 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next"/></svg></a></div></li>
+<li class="pm-step"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="1" y="1" width="70" height="70" rx="22" fill="var(--towelAprBg)"/><g fill="none" stroke="var(--brow)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="m10 32 5-11 12 1m35 10-6-11-11 1"/><path d="M10 32q10-5 22-1l-1 10q-1 8-8 8c-8 0-12-9-13-17Zm52 0q-10-5-22-1l1 10q1 8 8 8c8 0 12-9 13-17Z" fill="var(--tubeLight)"/><path d="M32 34q4-3 8 0"/></g><path d="m17 34 9-1m20 0 8 1" fill="none" stroke="var(--scleraLight)" stroke-width="2.4"/></svg><div><h4>外面煙塵重，出門時護住眼睛</h4><p>要在外面待一陣子，可以戴包到眼睛兩側的眼鏡，擋掉部分迎面飄來的煙塵。隱形眼鏡戴起來又乾又刺，就先取下，換回框架眼鏡。 <span class="citations" aria-label="參考資料"><a href="#ref-25" aria-label="參考資料 25，煙霧怎麼影響眼睛？遇到濃煙時的護眼建議">[25]</a></span></p></div></li>
+<li class="pm-step"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="1" y="1" width="70" height="70" rx="22" fill="var(--towelMintBg)"/><rect x="12" y="15" width="34" height="35" rx="2" fill="var(--tubeLight)" stroke="var(--tubeDark)" stroke-width="2.4"/><path d="M29 16v33M13 32h31" fill="none" stroke="var(--tubeDark)" stroke-width="2.4"/><path d="m15 26 8-8m11 9 7-7" stroke="var(--scleraLight)" stroke-width="2.4"/><rect x="34" y="32" width="25" height="29" rx="5" fill="var(--scleraLight)" stroke="var(--plateInk)" stroke-width="2.4"/><path d="M40 49h13m-13 4h13m-13 4h13" stroke="var(--gridInk)" stroke-width="1.6"/><circle cx="47" cy="41" r="2" fill="var(--tubeDark)"/></svg><div><h4>煙正往屋裡飄，先關窗</h4><p>屋內還涼爽時，先關好門窗。家裡有空氣清淨機，就在常待的房間開啟，挑適合房間大小的機型。等外頭空氣好轉，再開窗換氣。 <span class="citations" aria-label="參考資料"><a href="#ref-26" aria-label="參考資料 26，外面煙霧濃時，怎麼讓家裡的空氣乾淨一點？">[26]</a></span></p></div></li>
+</ul></div></div>
+<aside class="pm-relief" aria-labelledby="pm-relief-heading"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="1" y="1" width="70" height="70" rx="22" fill="var(--towelAprBg)"/><g transform="rotate(28 36 35)" stroke="var(--towelRust)" stroke-linejoin="round" stroke-width="2.5"><rect x="27" y="13" width="19" height="24" rx="4" fill="var(--scleraLight)"/><path d="M26 35h21v5H26zm4 5h13l-4 9h-6z" fill="var(--towelApr)"/><path d="M37 50q-5 6-5 9a4 4 0 0 0 8 0q0-3-3-9Z" fill="var(--tubeLight)" stroke="var(--tubeDark)"/></g></svg><div><h3 id="pm-relief-heading">眼睛已經刺刺的，怎麼辦？</h3><p>先離開煙塵，別揉眼睛。可以點不含防腐劑的人工淚液，或閉眼用乾淨的涼毛巾輕敷。空品好轉後仍常常流淚，特別是總在同一隻眼睛，請讓眼科醫師檢查。 <span class="citations" aria-label="參考資料"><a href="#ref-1" aria-label="參考資料 1，乾眼與反射性流淚">[1]</a> <a href="#ref-25" aria-label="參考資料 25，煙霧怎麼影響眼睛？遇到濃煙時的護眼建議">[25]</a></span></p><a class="pm-warning" href="#warning">哪些症狀要提早就醫？ <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next"/></svg></a></div></aside>
+</section>
+
 <section id="care" class="wrap band care-band" aria-labelledby="care-heading"><div class="section-head"><div><h2 id="care-heading">溫敷和冷敷，怎麼選？</h2><p class="lead">兩種敷法都要先閉上眼睛。毛巾的溫度，要看你想緩解什麼症狀。</p></div></div>
 <div class="care-spread"><article class="care-half warm"><div><span class="care-condition"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heat"/></svg>睫毛根部結痂、油脂腺不順</span><h3>用溫毛巾敷</h3><p>閉眼敷幾分鐘，溫溫的就好。敷完輕輕清潔睫毛根部。 <span class="citations" aria-label="參考資料"><a href="#ref-7" aria-label="資料 7：眼瞼炎、瞼板腺問題、清潔與治療" title="美國國家眼科研究所 NEI／官方衛教">[7]</a> <a href="#ref-12" aria-label="資料 12：眼瞼清潔、溫敷與長期保養" title="英國 Moorfields 眼科醫院／專科衛教">[12]</a></span></p></div><svg class="towel" viewBox="0 0 300 150" role="img" aria-label="捲起的溫毛巾與熱氣"><circle cx="170" cy="68" r="58" fill="var(--towelLight)" opacity=".8"/><ellipse cx="150" cy="126" rx="108" ry="9" fill="var(--towelRust)" opacity=".12"/>
 <path d="M37 107q23-3 43-12l77-25q14 13 32 10 14-2 25 5t39 6q-3 10-19 16l-89 28q-12 5-23 0-13-7-27-4-16 4-30-7-11-7-28-9Z" fill="var(--towelApr)" stroke="var(--towelRust)" stroke-width="2.1" stroke-linejoin="round"/>
@@ -576,9 +662,9 @@ details[open]>summary .icon:last-child {transform:rotate(180deg)}
 <details class="exam"><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-scope"/></svg>醫師會做哪些檢查？<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-more"/></svg></summary><p>醫師通常會看角膜、睫毛、眼皮和眼球表面的淚水。如果懷疑淚道不通，可能點少量染劑看淚水排得快不快，或用液體沖洗淚道。需要進一步處理時，可轉到「眼整形」或「淚道」門診。 <span class="citations" aria-label="參考資料"><a href="#ref-1" aria-label="資料 1：乾眼與淚道阻塞的區分、淚道沖洗檢查" title="美國眼科醫學會 AAO／眼科醫師問答">[1]</a> <a href="#ref-10" aria-label="資料 10：乾眼檢查、人工淚液、生活調整與處方治療" title="美國國家眼科研究所 NEI／官方衛教">[10]</a> <a href="#ref-18" aria-label="資料 18：染色排淚測試、淚道沖洗與轉診" title="英國 College of Optometrists／臨床管理指引">[18]</a></span></p></details>
 <div class="warning-box" id="warning"><div class="warning-head"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-alert"/></svg><h3>哪些情況該提早就醫？</h3></div><div class="triage"><div class="triage-item red"><span class="triage-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-alert"/></svg></span><div><h4>立即就醫</h4><p>視力突然變差，或一看光就痛。</p></div></div><div class="triage-item amber"><span class="triage-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-clock"/></svg></span><div><h4>當天就醫</h4><p>眼睛明顯疼痛，或內眼角紅、腫、痛又發燒。</p></div></div><div class="triage-item cobalt"><span class="triage-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-scope"/></svg></span><div><h4>儘快安排檢查</h4><p>眼淚帶血，或眼角附近的腫塊一直沒消。</p></div></div></div><div class="warning-refs">警訊依據 <span class="citations" aria-label="參考資料"><a href="#ref-2" aria-label="資料 2：流淚原因、就醫時機" title="英國 NHS／官方衛教">[2]</a> <a href="#ref-3" aria-label="資料 3：單眼流淚、淚道阻塞、感染徵象" title="美國眼科醫學會 AAO／官方衛教">[3]</a> <a href="#ref-19" aria-label="資料 19：眼痛、畏光、視力變化等就醫警訊" title="英國 NHS／官方衛教">[19]</a></span></div></div></section>
 </main>
-<footer class="wrap footer" id="sources"><details class="sources"><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-book"/></svg>參考資料 <small>20 筆</small><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-more"/></svg></summary>
-<p>依 2026 年 12 月 6 日整理的成人長期流淚衛教資料改編。構造圖是位置和流向示意，個別病因須由眼科檢查。淚水路徑可參閱第 20 筆。</p>
-<div class="source-scroll"><table><caption class="visually-hidden">原文的二十筆資料與用途</caption><thead><tr><th scope="col">編號</th><th scope="col">資料來源</th><th scope="col">相關內容</th></tr></thead><tbody><tr id="ref-1" tabindex="-1"><th scope="row">1</th><td><a href="https://www.aao.org/eye-health/ask-ophthalmologist-q/dry-eye-blocked-tear-duct" target="_blank" rel="noopener noreferrer">How can an ophthalmologist differentiate between dry eye and blocked tear duct?</a><small>美國眼科醫學會 AAO</small></td><td>乾眼與淚道阻塞的區分、淚道沖洗檢查。</td></tr>
+<footer class="wrap footer" id="sources"><details class="sources"><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-book"/></svg>參考資料 <small>26 筆</small><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-more"/></svg></summary>
+<p>依 2026 年 12 月 6 日整理的成人長期流淚衛教資料改編。構造圖是位置和流向示意，個別病因須由眼科檢查。淚水路徑可參閱第 20 筆，空氣微粒與眼睛照顧請見第 21 至 26 筆。</p>
+<div class="source-scroll"><table><caption class="visually-hidden">本頁參考資料與各項用途</caption><thead><tr><th scope="col">編號</th><th scope="col">資料來源</th><th scope="col">相關內容</th></tr></thead><tbody><tr id="ref-1" tabindex="-1"><th scope="row">1</th><td><a href="https://www.aao.org/eye-health/ask-ophthalmologist-q/dry-eye-blocked-tear-duct" target="_blank" rel="noopener noreferrer">How can an ophthalmologist differentiate between dry eye and blocked tear duct?</a><small>美國眼科醫學會 AAO</small></td><td>乾眼與淚道阻塞的區分、淚道沖洗檢查。</td></tr>
 <tr id="ref-2" tabindex="-1"><th scope="row">2</th><td><a href="https://www.nhs.uk/symptoms/watering-eyes/" target="_blank" rel="noopener noreferrer">Watering eyes</a><small>英國 NHS</small></td><td>流淚原因、就醫時機。</td></tr>
 <tr id="ref-3" tabindex="-1"><th scope="row">3</th><td><a href="https://www.aao.org/eye-health/diseases/what-is-blocked-tear-duct" target="_blank" rel="noopener noreferrer">What Is a Blocked Tear Duct?</a><small>美國眼科醫學會 AAO</small></td><td>單眼流淚、淚道阻塞、感染徵象。</td></tr>
 <tr id="ref-4" tabindex="-1"><th scope="row">4</th><td><a href="https://www.moorfields.nhs.uk/eye-conditions/epiphora-watering-eye/diagnosis-and-treatment" target="_blank" rel="noopener noreferrer">Epiphora diagnosis and treatment</a><small>英國 Moorfields 眼科醫院</small></td><td>淚道狹窄、阻塞與手術治療。</td></tr>
@@ -597,9 +683,15 @@ details[open]>summary .icon:last-child {transform:rotate(180deg)}
 <tr id="ref-17" tabindex="-1"><th scope="row">17</th><td><a href="https://jamanetwork.com/journals/jamaophthalmology/fullarticle/2818816" target="_blank" rel="noopener noreferrer">Re-Esterified Triglyceride ω-3 Fatty Acids in Dry Eye Disease With Meibomian Gland Dysfunction: A Randomized Clinical Trial</a><small>JAMA Ophthalmology</small></td><td>Omega-3 補充品對特定乾眼族群的研究結果；2024 年，142(7):617–624，DOI：10.1001/jamaophthalmol.2024.1482。</td></tr>
 <tr id="ref-18" tabindex="-1"><th scope="row">18</th><td><a href="https://www.college-optometrists.org/clinical-guidance/clinical-management-guidelines/nasolacrimal-drainage-dysfunction" target="_blank" rel="noopener noreferrer">Nasolacrimal drainage dysfunction</a><small>英國 College of Optometrists</small></td><td>染色排淚測試、淚道沖洗與轉診。</td></tr>
 <tr id="ref-19" tabindex="-1"><th scope="row">19</th><td><a href="https://www.nhs.uk/symptoms/dry-eyes/" target="_blank" rel="noopener noreferrer">Dry eyes</a><small>英國 NHS</small></td><td>眼痛、畏光、視力變化等就醫警訊。</td></tr>
-<tr id="ref-20" tabindex="-1"><th scope="row">20</th><td><a href="https://www.moorfields.nhs.uk/eye-conditions/epiphora-watering-eye" target="_blank" rel="noopener noreferrer">Epiphora (watering eye)</a><small>英國 Moorfields 眼科醫院</small></td><td>單眼或雙眼流淚、排淚機制與常見原因。</td></tr></tbody></table></div></details>
+<tr id="ref-20" tabindex="-1"><th scope="row">20</th><td><a href="https://www.moorfields.nhs.uk/eye-conditions/epiphora-watering-eye" target="_blank" rel="noopener noreferrer">Epiphora (watering eye)</a><small>英國 Moorfields 眼科醫院</small></td><td>單眼或雙眼流淚、排淚機制與常見原因。</td></tr>
+<tr id="ref-21" tabindex="-1"><th scope="row">21</th><td><a href="https://www.epa.gov/pm-pollution/particulate-matter-pm-basics" target="_blank" rel="noopener noreferrer">細懸浮微粒是什麼？</a><small>美國環境保護署（EPA）</small></td><td>PM2.5 的大小，以及跟髮絲直徑的比較。</td></tr>
+<tr id="ref-22" tabindex="-1"><th scope="row">22</th><td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11811958/" target="_blank" rel="noopener noreferrer">空氣微粒、空污與眼睛表面的疾病</a><small>《The Ocular Surface》期刊，系統性文獻回顧</small></td><td>彙整微粒及其他空污相關研究，包括眼睛刺癢、灼熱及乾眼症狀。</td></tr>
+<tr id="ref-23" tabindex="-1"><th scope="row">23</th><td><a href="https://pubmed.ncbi.nlm.nih.gov/35872759/" target="_blank" rel="noopener noreferrer">387 位乾眼患者的空污暴露與眼睛檢查</a><small>《Frontiers in Medicine》期刊，2022 年</small></td><td>比較 PM2.5 等污染物的監測值與乾眼患者的症狀及檢查結果。</td></tr>
+<tr id="ref-24" tabindex="-1"><th scope="row">24</th><td><a href="https://airtw.moenv.gov.tw/CHT/Information/Standard/AirQualityIndicatorNew.aspx" target="_blank" rel="noopener noreferrer">怎麼看空氣品質指標（AQI）及活動建議</a><small>台灣環境部空氣品質監測網</small></td><td>AQI 顏色、數值，以及空品不佳且身體不適時的戶外活動建議。</td></tr>
+<tr id="ref-25" tabindex="-1"><th scope="row">25</th><td><a href="https://www.unsw.edu.au/news/2025/09/new-research-uncovers-how-bushfire-smoke-affects-eye-health" target="_blank" rel="noopener noreferrer">煙霧怎麼影響眼睛？遇到濃煙時的護眼建議</a><small>澳洲新南威爾斯大學視光與視覺科學學院</small></td><td>研究對象接觸的是野火煙霧。護眼建議包括包覆式眼鏡、取下隱形眼鏡、人工淚液與冷敷。</td></tr>
+<tr id="ref-26" tabindex="-1"><th scope="row">26</th><td><a href="https://www.epa.gov/emergencies-iaq/create-clean-room-protect-indoor-air-quality-during-wildfire" target="_blank" rel="noopener noreferrer">外面煙霧濃時，怎麼讓家裡的空氣乾淨一點？</a><small>美國環境保護署（EPA）</small></td><td>濃煙時關窗、維持涼爽、選用合適的空氣清淨機，空品好轉時再通風。</td></tr></tbody></table></div></details>
 <div class="end"><span><svg class="brand-icon" viewBox="0 0 46 44" aria-hidden="true"><path d="M3 22Q15 3 29 9q8 3 13 13-12 15-25 11Q9 30 3 22Z" fill="none" stroke="currentColor" stroke-width="3.1"/><path d="M23 8c2 4 8 12 8 17a8 8 0 11-16 0c0-5 6-13 8-17Z" fill="var(--accent)"/><circle cx="23" cy="25" r="3.2" fill="var(--paper)"/></svg>淚水圖鑑</span><a href="#atlas">回到構造圖</a></div></footer>
-<noscript><div class="wrap"><p>此瀏覽器已關閉 JavaScript。以下列出全部單眼與雙眼線索，圖上的編號依序為淚腺、眼球表面、淚點、鼻淚管。</p><h2>固定單眼</h2><details><summary>淚水流到臉頰</summary><p>眼角積著淚，卻不太癢，也可能不覺得乾。 醫師會看淚道哪一段不通。有些狹窄處可以撐開。如果通往鼻子的那段堵住、需要手術，可以另開一條路把淚水引到鼻腔，稱為「淚囊鼻腔造口術」。</p></details><details><summary>下眼皮往外翻</summary><p>下眼皮鬆了，眼淚可能流不進眼角的小孔。閉眼還留一條縫，眼睛表面也容易乾。 醫師可能建議人工淚液、眼膏或夜間護眼。若眼皮的位置妨礙排淚，有時需要矯正。曾有顏面神經麻痺、眨眼使不上力，也可以一起提。</p></details><details><summary>眨眼時同一處刺痛</summary><p>睫毛朝內長，或眼皮往內捲，每次眨眼都可能刮到眼球前面透明的角膜，有時還會眼紅、怕光。 醫師可以處理磨到角膜的睫毛。若反覆發生，再評估是否需要處理睫毛根部或矯正眼皮。</p></details><details><summary>一眼特別乾、刺</summary><p>吹風或看螢幕後，一眼特別有沙沙的感覺。若睫毛根部也有皮屑，可以一起告訴醫師。 眼表乾燥時，可試人工淚液並避開直吹的風。若檢查發現眼皮油脂腺的問題，醫師也可能建議溫敷和清潔。</p></details><details><summary>內眼角反覆紅痛</summary><p>靠鼻側的眼角反覆紅、按了會痛，還有像膿一樣的分泌物，要檢查較少見的淚小管炎。 醫師會看管內有沒有小結石或異物。除了用抗生素，有時還得清掉卡在裡面的東西。若內眼角紅腫疼痛又發燒，請當天就醫。</p></details><h2>兩眼都流</h2><details><summary>吹風、看螢幕就刺</summary><p>眼球上本來就蓋著薄薄的淚水。這層水乾得太快，眼睛一受刺激，又會冒出一波眼淚。 可試人工淚液，盯螢幕時中途休息，把冷氣出風口轉開。如果還是常不舒服，讓醫師看看是哪一類乾眼。</p></details><details><summary>睫毛根部黏、結痂</summary><p>早上睫毛根部黏黏的，眼皮邊緣紅癢，或常長針眼，可能跟眼皮裡分泌油脂的小腺體有關，也常伴隨乾眼。 用乾淨、不燙的溫毛巾敷閉著的眼皮幾分鐘，再輕輕清潔睫毛根部。通常要持續照顧。若發炎或感染明顯，請醫師決定用藥。</p></details><details><summary>最難受的是癢</summary><p>兩眼很癢，碰到灰塵更明顯，有時還會鼻子癢、打噴嚏。 避開會讓你發作的東西，別揉眼。閉眼冷敷能暫時舒服些，醫師也能依情況選抗過敏眼藥水。部分口服過敏藥會讓眼睛更乾。</p></details><details><summary>眼乾，也常口乾</summary><p>某些過敏藥、抗憂鬱藥可能讓眼睛乾。如果同時口乾，或已經診斷有乾燥症，也值得一起提。 帶藥單給醫師看。由開藥醫師判斷是否需要調藥，別自行停藥。醫師也會看有沒有需要進一步檢查的身體狀況。</p></details><details><summary>兩邊都容易積淚</summary><p>若兩眼都容易溢淚到臉上，或兩側下眼皮都鬆了、往外翻，兩邊的排淚通道都值得檢查。 醫師會一起看眼皮位置和淚道，再決定怎麼處理。乾眼和淚道阻塞也可能同時存在。</p></details></div></noscript>
+<noscript><div class="wrap"><p>此瀏覽器已關閉 JavaScript。以下列出全部單眼與雙眼線索，圖上的編號依序為淚腺、眼球表面、淚點、鼻淚管。</p><h2>特定一隻眼流</h2><details><summary>淚水流到臉頰</summary><p>眼角積著淚，卻不太癢，也可能不覺得乾。 醫師會看淚道哪一段不通。有些狹窄處可以撐開。如果通往鼻子的那段堵住、需要手術，可以另開一條路把淚水引到鼻腔，稱為「淚囊鼻腔造口術」。</p></details><details><summary>下眼皮往外翻</summary><p>下眼皮鬆了，眼淚可能流不進眼角的小孔。閉眼還留一條縫，眼睛表面也容易乾。 醫師可能建議人工淚液、眼膏或夜間護眼。若眼皮的位置妨礙排淚，有時需要矯正。曾有顏面神經麻痺、眨眼使不上力，也可以一起提。</p></details><details><summary>眨眼時同一處刺痛</summary><p>睫毛朝內長，或眼皮往內捲，每次眨眼都可能刮到眼球前面透明的角膜，有時還會眼紅、怕光。 醫師可以處理磨到角膜的睫毛。若反覆發生，再評估是否需要處理睫毛根部或矯正眼皮。</p></details><details><summary>一眼特別乾、刺</summary><p>吹風或看螢幕後，一眼特別有沙沙的感覺。若睫毛根部也有皮屑，可以一起告訴醫師。 眼表乾燥時，可試人工淚液並避開直吹的風。若檢查發現眼皮油脂腺的問題，醫師也可能建議溫敷和清潔。</p></details><details><summary>內眼角反覆紅痛</summary><p>靠鼻側的眼角反覆紅、按了會痛，還有像膿一樣的分泌物，要檢查較少見的淚小管炎。 醫師會看管內有沒有小結石或異物。除了用抗生素，有時還得清掉卡在裡面的東西。若內眼角紅腫疼痛又發燒，請當天就醫。</p></details><h2>兩眼都流</h2><details><summary>吹風、看螢幕就刺</summary><p>眼球上本來就蓋著薄薄的淚水。這層水乾得太快，眼睛一受刺激，又會冒出一波眼淚。 可試人工淚液，盯螢幕時中途休息，把冷氣出風口轉開。如果還是常不舒服，讓醫師看看是哪一類乾眼。</p></details><details><summary>睫毛根部黏、結痂</summary><p>早上睫毛根部黏黏的，眼皮邊緣紅癢，或常長針眼，可能跟眼皮裡分泌油脂的小腺體有關，也常伴隨乾眼。 用乾淨、不燙的溫毛巾敷閉著的眼皮幾分鐘，再輕輕清潔睫毛根部。通常要持續照顧。若發炎或感染明顯，請醫師決定用藥。</p></details><details><summary>最難受的是癢</summary><p>兩眼很癢，碰到灰塵更明顯，有時還會鼻子癢、打噴嚏。 避開會讓你發作的東西，別揉眼。閉眼冷敷能暫時舒服些，醫師也能依情況選抗過敏眼藥水。部分口服過敏藥會讓眼睛更乾。</p></details><details><summary>眼乾，也常口乾</summary><p>某些過敏藥、抗憂鬱藥可能讓眼睛乾。如果同時口乾，或已經診斷有乾燥症，也值得一起提。 帶藥單給醫師看。由開藥醫師判斷是否需要調藥，別自行停藥。醫師也會看有沒有需要進一步檢查的身體狀況。</p></details><details><summary>兩邊都容易積淚</summary><p>若兩眼都容易溢淚到臉上，或兩側下眼皮都鬆了、往外翻，兩邊的排淚通道都值得檢查。 醫師會一起看眼皮位置和淚道，再決定怎麼處理。乾眼和淚道阻塞也可能同時存在。</p></details></div></noscript>
 <script>
 
 (() => {
@@ -796,7 +888,7 @@ details[open]>summary .icon:last-child {transform:rotate(180deg)}
     clueButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.clue === id)));
     casePanels.forEach(panel => { panel.hidden = panel.id !== 'scene-' + id; });
     const selected = byId('title-' + id).textContent;
-    byId('case-status').textContent = (side === 'one' ? '固定單眼' : '兩眼都流') + '：' + selected;
+    byId('case-status').textContent = (side === 'one' ? '特定一隻眼流' : '兩眼都流') + '：' + selected;
   }
   sideButtons.forEach(button => button.addEventListener('click', () => {
     side = button.dataset.side;
@@ -820,6 +912,37 @@ details[open]>summary .icon:last-child {transform:rotate(180deg)}
       row.focus({preventScroll:true});
     });
   }
+  const pmReplay = document.getElementById('pm-replay');
+  const pmDrawing = document.querySelector('.pm-drawing');
+  const pmGrains = [...pmDrawing.querySelectorAll('.pm-grain')];
+  if (pmGrains.length && typeof pmGrains[0].animate === 'function') {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function showPMDrift() {
+      pmGrains.forEach((grain, index) => {
+        grain.getAnimations().forEach(animation => animation.cancel());
+        if (reducedMotion.matches) return;
+        grain.animate([
+          { transform: 'translate(21px, -48px)' },
+          { transform: 'translate(10px, -19px)', offset: 0.58 },
+          { transform: 'translate(0, 0)' }
+        ], { duration: 1850, delay: 150 * index, easing: 'ease-out', fill: 'backwards' });
+      });
+    }
+    pmReplay.hidden = false;
+    pmReplay.addEventListener('click', showPMDrift);
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) pmGrains.forEach(grain => grain.getAnimations().forEach(animation => animation.cancel()));
+    });
+    if ('IntersectionObserver' in window) {
+      const pmObserver = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        pmObserver.disconnect();
+        showPMDrift();
+      }, { threshold: 0.45 });
+      pmObserver.observe(pmDrawing);
+    }
+  }
+
   document.querySelectorAll('.citations a').forEach(a => a.addEventListener('click', () => revealRef(a.hash)));
   window.addEventListener('hashchange', () => revealRef(location.hash));
   if (location.hash) revealRef(location.hash);
